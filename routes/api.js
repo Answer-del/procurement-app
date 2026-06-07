@@ -3,7 +3,8 @@ const bcrypt = require('bcryptjs');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const db = require('../db');
+const { getDb } = require("../db");
+const db = { prepare: (...a) => getDb().prepare(...a), exec: (...a) => getDb().exec(...a), transaction: (...a) => getDb().transaction(...a) };
 const { requireLogin, requireMin, requireRole } = require('../middleware/auth');
 
 const router = express.Router();

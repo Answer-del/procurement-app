@@ -240,6 +240,7 @@ input:checked+.sldr:before{transform:translateX(16px)}
           <option value="payment">Төлбөрийн нөхцөлөөр</option>
         </select>
         </div>
+      </div>
       <div style="position:relative;height:210px"><canvas id="barChart"></canvas></div>
     </div>
     <div class="cc">
@@ -537,9 +538,10 @@ function txnTot(t){return(t.items||[]).reduce((s,i)=>s+i.qty*i.price,0);}
 function hasRole(r){return RLV[me?.role]>=RLV[r];}
 function toast(msg,err=false){const el=document.getElementById('toast');el.textContent=msg;el.style.background=err?'#B91C1C':'#1A2033';el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800);}
 async function api(method,url,body,form=false){
-  const o={method,headers:{}};
+  const o={method,headers:{'Accept':'application/json'}};
   if(body){if(form)o.body=body;else{o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}}
   const r=await fetch(url,o);
+  if(r.status===401){window.location.href='/login';return;}
   if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||'Алдаа гарлаа');}
   return r.json();
 }

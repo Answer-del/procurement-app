@@ -1,7 +1,8 @@
 // routes/auth.js
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const db = require('../db');
+const { getDb } = require("../db");
+const db = { prepare: (...a) => getDb().prepare(...a), exec: (...a) => getDb().exec(...a), transaction: (...a) => getDb().transaction(...a) };
 const router = express.Router();
 
 router.get('/login', (req, res) => {
